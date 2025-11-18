@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Print Sandbox</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <style id="dynamic-print-style"></style>
+  <div class="layout">
+    <section class="print-page">
+        <div class="print-scale">
+          <header class="dashboard-header">
+            <div>
+              <h1>Acme Analytics</h1>
+              <p>Executive summary · August 2024</p>
+            </div>
+          </header>
+
+          <section class="kpi-grid">
+            <article class="card kpi">
+              <h2>Total Revenue</h2>
+              <p class="value">$1.24M</p>
+              <p class="trend up">▲ 8.3% vs last month</p>
+            </article>
+            <article class="card kpi">
+              <h2>New Customers</h2>
+              <p class="value">3,482</p>
+              <p class="trend down">▼ 2.1% vs last month</p>
+            </article>
+            <article class="card kpi">
+              <h2>Net Promoter Score</h2>
+              <p class="value">63</p>
+              <p class="trend up">▲ 4 pts vs last month</p>
+            </article>
+            <article class="card kpi">
+              <h2>On-time Delivery</h2>
+              <p class="value">94.6%</p>
+              <p class="trend up">▲ 1.2 pts vs last month</p>
+            </article>
+            <article class="card kpi">
+              <h2>Active Users</h2>
+              <p class="value">12.4K</p>
+              <p class="trend up">▲ 5.7% vs last month</p>
+            </article>
+            <article class="card kpi">
+              <h2>Churn Rate</h2>
+              <p class="value">2.3%</p>
+              <p class="trend down">▼ 0.4 pts vs last month</p>
+            </article>
+          </section>
+
+          <section class="grid two-column">
+            <article class="card list-card">
+              <header>
+                <h2>Regional Performance</h2>
+              </header>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Region</th>
+                    <th>Revenue</th>
+                    <th>Growth</th>
+                    <th>Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>North America</td>
+                    <td>$482K</td>
+                    <td class="positive">+6.2%</td>
+                    <td>41%</td>
+                  </tr>
+                  <tr>
+                    <td>Europe</td>
+                    <td>$365K</td>
+                    <td class="positive">+3.5%</td>
+                    <td>31%</td>
+                  </tr>
+                  <tr>
+                    <td>APAC</td>
+                    <td>$270K</td>
+                    <td class="positive">+12.1%</td>
+                    <td>23%</td>
+                  </tr>
+                  <tr>
+                    <td>LATAM</td>
+                    <td>$123K</td>
+                    <td class="negative">-1.8%</td>
+                    <td>10%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+            <article class="card notes-card">
+              <header>
+                <h2>Action Items</h2>
+              </header>
+              <ol>
+                <li>Launch targeted campaign for underperforming LATAM segment.</li>
+                <li>Scale high-converting onboarding flow from APAC region.</li>
+                <li>Review churn risk drivers with customer success leadership.</li>
+                <li>Finalize Q4 product roadmap with focus on analytics upgrades.</li>
+              </ol>
+              <section class="split">
+                <div>
+                  <h3>Owner</h3>
+                  <p>Alex Johnson</p>
+                </div>
+                <div>
+                  <h3>Next review</h3>
+                  <p>September 18, 2024</p>
+                </div>
+              </section>
+            </article>
+          </section>
+
+          <section class="card timeline-card">
+            <header>
+              <h2>Quarterly Milestones</h2>
+            </header>
+            <ul class="timeline">
+              <li>
+                <span class="timestamp">Jul 5</span>
+                <div>
+                  <h3>Marketing automation launch</h3>
+                  <p>Initial rollout to high-value cohorts completed with 97% deliverability.</p>
+                </div>
+              </li>
+              <li>
+                <span class="timestamp">Aug 2</span>
+                <div>
+                  <h3>Customer feedback analysis</h3>
+                  <p>Unified NPS + CSAT dataset unlocking new product prioritization insights.</p>
+                </div>
+              </li>
+              <li>
+                <span class="timestamp">Aug 24</span>
+                <div>
+                  <h3>Logistics optimization pilot</h3>
+                  <p>Pilot warehouses showing 14% reduction in shipping time.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+    <aside class="control-panel">
+      <header>
+        <h2>Print Controls</h2>
+      </header>
+
+      <form class="control-form" id="printControls">
+        <section>
+          <label for="margin">Margin (mm)</label>
+          <input type="number" id="margin" name="margin" min="0" step="1" value="12" />
+        </section>
+
+        <section>
+          <label for="designWidth">Design width (px)</label>
+          <input type="number" id="designWidth" name="designWidth" min="600" step="10" value="820" />
+        </section>
+
+        <section>
+          <label>Computed scale</label>
+          <output id="scaleOutput">1</output>
+        </section>
+
+        <section class="actions">
+          <button type="button" class="button primary" data-action="print">Print to PDF</button>
+          <button type="button" class="button secondary" data-action="reset">Reset</button>
+        </section>
+      </form>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

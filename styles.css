@@ -1,0 +1,381 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  --page-margin: 12mm;
+  --design-width: 820;
+  --page-width: 210mm;
+  --page-height: 297mm;
+  --content-width-px: 703;
+  --scale: calc(var(--content-width-px) / var(--design-width));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #EAECEE;
+  color: #111827;
+}
+
+.layout {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  min-height: 100vh;
+}
+
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 3fr) minmax(320px, 1fr);
+  }
+}
+
+
+.print-page {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.print-scale {
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2vw + 0.5rem, 2.5rem);
+  color: #0f172a;
+}
+
+.dashboard-header p {
+  margin: 0.25rem 0 0;
+  color: #475569;
+}
+
+.button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button.primary {
+  background: #6366f1;
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.25);
+}
+
+.button.secondary {
+  background: transparent;
+  color: #1f2937;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.kpi-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+.card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #111827;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.kpi .value {
+  font-size: clamp(1.6rem, 3vw + 0.5rem, 2.6rem);
+  font-weight: 700;
+  margin: 0;
+  color: #0f172a;
+}
+
+.kpi .trend {
+  font-weight: 600;
+  margin: 0;
+}
+
+.kpi .trend.up {
+  color: #16a34a;
+}
+
+.kpi .trend.down {
+  color: #ef4444;
+}
+
+
+.list-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.list-card th,
+.list-card td {
+  text-align: left;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.list-card th {
+  font-weight: 600;
+  color: #475569;
+}
+
+.list-card tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.positive {
+  color: #15803d;
+}
+
+.negative {
+  color: #dc2626;
+}
+
+.notes-card ol {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.notes-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.timeline-card {
+  gap: 1rem;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.timestamp {
+  font-weight: 600;
+  color: #4f46e5;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.timeline h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.timeline p {
+  margin: 0;
+  color: #475569;
+}
+
+.grid.two-column {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.control-panel {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  position: sticky;
+  top: 1rem;
+}
+
+.control-panel header h2 {
+  margin: 0;
+  color: #111827;
+}
+
+.control-panel header p {
+  margin: 0.25rem 0 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.control-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.control-form section {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.control-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.control-form input,
+.control-form select,
+.control-form output {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #cbd5f5;
+  font: inherit;
+  color: #1f2937;
+  background: #f8fafc;
+  min-width: 0;
+  width: 100%;
+}
+
+.control-form output {
+  background: #ede9fe;
+  color: #4338ca;
+  font-weight: 600;
+}
+
+.control-form .inline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.control-form .actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    position: static;
+    max-height: none;
+  }
+}
+
+@page {
+  size: var(--page-width) var(--page-height);
+  margin: var(--page-margin);
+}
+
+@media print {
+  :root {
+    --content-width-px: var(--content-width-px);
+    --scale: calc(var(--content-width-px) / var(--design-width));
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .layout {
+    display: block;
+    padding: 0;
+  }
+
+
+  .print-page {
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    break-inside: avoid;
+  }
+
+  .print-scale {
+    width: calc(var(--design-width) * 1px);
+    transform: scale(var(--scale));
+  }
+
+  .print-page + .print-page {
+    break-before: page;
+  }
+
+  .control-panel,
+  .no-print {
+    display: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
